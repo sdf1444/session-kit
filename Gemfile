@@ -64,6 +64,6 @@ end
 
 group :test do
   gem "capybara"
-  gem "rspec-rails", "~> 7.1"
+  gem "rspec-rails", "~> 8.1"
   gem "selenium-webdriver"
 end
