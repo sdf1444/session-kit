@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Session Kit" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Session Kit">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= javascript_importmap_tags %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body class="min-h-screen bg-stone-50 text-slate-900">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to main content</a>
+    <% if current_user %>
+      <header class="border-b border-stone-200 bg-white">
+        <nav class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4" aria-label="Primary">
+          <%= link_to "SessionKit", check_ins_path, class: "text-lg font-semibold tracking-tight" %>
+          <div class="flex items-center gap-4">
+            <%= link_to "My check-ins", check_ins_path, class: "text-sm underline-offset-4 hover:underline" %>
+            <%= button_to "Sign out", session_path, method: :delete, class: "text-sm underline-offset-4 hover:underline" %>
+          </div>
+        </nav>
+      </header>
+    <% end %>
+    <main id="main-content" class="mx-auto max-w-5xl px-5 py-8">
+      <% if notice %><div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm" role="status"><%= notice %></div><% end %>
+      <% if alert %><div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm" role="alert"><%= alert %></div><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

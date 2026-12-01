@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: session-kit
+    runtime: ruby
+    plan: starter
+    buildCommand: bin/rails assets:precompile
+    startCommand: bin/rails server
+    preDeployCommand: bin/rails db:prepare
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: session-kit-postgres
+          property: connectionString
+      - key: RAILS_ENV
+        value: production
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: RAILS_LOG_LEVEL
+        value: info
+databases:
+  - name: session-kit-postgres
+    plan: starter

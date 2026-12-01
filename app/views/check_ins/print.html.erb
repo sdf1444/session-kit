@@ -1,0 +1,8 @@
+<section>
+  <div class="mb-8 flex items-start justify-between border-b border-slate-300 pb-5"><div><p class="text-sm text-slate-500">SessionKit</p><h1 class="text-3xl font-semibold">Session agenda</h1><p class="mt-1 text-slate-600"><%= @check_in.created_at.strftime("%B %-d, %Y") %></p></div><button type="button" onclick="window.print()" class="rounded border border-slate-300 px-4 py-2 font-medium print:hidden">Print</button></div>
+  <% if @check_in.mood %><p class="mb-5"><strong>Mood:</strong> <%= @check_in.mood.capitalize %></p><% end %>
+  <% if @check_in.matters_most.present? %><div class="mb-6"><h2 class="text-lg font-semibold">What matters most</h2><p class="mt-2 whitespace-pre-wrap"><%= @check_in.matters_most %></p></div><% end %>
+  <% if @check_in.note.present? %><div class="mb-6"><h2 class="text-lg font-semibold">Check-in note</h2><p class="mt-2 whitespace-pre-wrap"><%= @check_in.note %></p></div><% end %>
+  <div><h2 class="text-lg font-semibold">Agenda</h2><% if @check_in.agenda_items.any? %><ol class="mt-3 space-y-3"><% @check_in.agenda_items.each_with_index do |item, index| %><li><strong><%= index + 1 %>.</strong> <%= item.title %></li><% end %></ol><% else %><p class="mt-2 text-slate-600">No agenda topics.</p><% end %></div>
+  <p class="mt-10 border-t border-slate-200 pt-4 text-sm text-slate-500 print:hidden">This is a user-created summary, not clinical advice. Choose whether anyone else sees it.</p>
+</section>

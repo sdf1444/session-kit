@@ -1,0 +1,14 @@
+<section class="mx-auto max-w-xl">
+  <h1 class="text-2xl font-semibold">Edit agenda topic</h1>
+  <%= form_with model: [@check_in, @agenda_item], class: "mt-6" do |form| %>
+    <% if @agenda_item.errors.any? %>
+      <p class="mb-3 text-sm text-rose-700" role="alert"><%= @agenda_item.errors.full_messages.to_sentence %></p>
+    <% end %>
+    <%= form.label :title, class: "font-semibold" %>
+    <%= form.text_field :title, maxlength: 300, required: true, class: "mt-2 h-12 w-full rounded-lg border-2 border-slate-400 px-3" %>
+    <div class="mt-4 flex gap-3">
+      <%= form.submit "Save", class: "cursor-pointer rounded-lg bg-teal-800 px-5 py-2.5 font-semibold text-white" %>
+      <%= link_to "Cancel", @check_in, class: "px-3 py-2.5 underline" %>
+    </div>
+  <% end %>
+</section>

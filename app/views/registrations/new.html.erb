@@ -1,0 +1,11 @@
+<section class="mx-auto max-w-md">
+  <h1 class="text-3xl font-semibold">Create your private space</h1>
+  <p class="mt-2 text-slate-600">Use a unique password. SessionKit has no need for an AI service or note-sharing integration.</p>
+  <%= form_with model: @user, url: registration_path, class: "mt-7 space-y-5" do |form| %>
+    <% if @user.errors.any? %><div class="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm" role="alert"><ul class="list-disc pl-5"><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div><% end %>
+    <div><%= form.label :email_address, class: "block font-medium" %><%= form.email_field :email_address, autocomplete: "email", required: true, class: "mt-2 h-12 w-full rounded-lg border-2 border-slate-400 px-3" %></div>
+    <div><%= form.label :password, "Password (12 characters minimum)", class: "block font-medium" %><%= form.password_field :password, autocomplete: "new-password", minlength: 12, required: true, class: "mt-2 h-12 w-full rounded-lg border-2 border-slate-400 px-3" %></div>
+    <div><%= form.label :password_confirmation, class: "block font-medium" %><%= form.password_field :password_confirmation, autocomplete: "new-password", required: true, class: "mt-2 h-12 w-full rounded-lg border-2 border-slate-400 px-3" %></div>
+    <%= form.submit "Create space", class: "w-full cursor-pointer rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900 focus:outline-none focus:ring-4 focus:ring-teal-200" %>
+  <% end %>
+</section>
