@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "bigdecimal", "~> 3.1.8"
+gem "bigdecimal", "~> 4.1.3"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
